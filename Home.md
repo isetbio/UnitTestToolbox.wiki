@@ -20,7 +20,7 @@ p = struct(...
 Once this script is configured, you have to run it once to set the specified directory and URL locations. If some of these are changed, you would have to update the p-struct and re-run the configuration script.
 
 ### Executive validation script
-To conduct a validation of some Matlab code you can adapt [this executive validation script template](https://github.com/isetbio/UnitTestToolbox/blob/master/UnitTestDemos/ExecutiveValidationScriptTemplate.m), which is found in the UnitTestDemos folder. Let's go through this script line by line.
+To conduct a validation of some Matlab code you can adapt [this executive validation script template](https://github.com/isetbio/UnitTestToolbox/blob/master/UnitTestDemos/ExecutiveValidationScriptTemplate.m), which is found in the UnitTestDemos folder. In the following we go through this script section by section to explain how things work.
 
 ~~~
 1: function ExecutiveValidationScriptTemplate
