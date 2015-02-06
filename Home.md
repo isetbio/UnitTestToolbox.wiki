@@ -31,13 +31,3 @@ Specify that we will use preferences for a specific project, here 'isetbioValida
 4:     % Use preferences for the 'isetbioValidation' project
 5:     UnitTest.usePreferencesForProject('isetbioValidation', 'reset');
 ~~~
-
-**Step2. Change some runtime preferences.**
-~~~
-File: /Users/Shared/Matlab/Toolboxes/UnitTestToolbox/UnitTestDemos/ExecutiveValidationScriptTemplate.m
-07:     %Change some runtime preferences:
-08:     % Whether to update the histories of validation and ground truth data sets
-09:     UnitTest.setPref('updateValidationHistory', false);
-10:     UnitTest.setPref('updateGroundTruth', false);
-
-~~~
