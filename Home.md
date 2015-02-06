@@ -6,11 +6,11 @@ To configure the UnitTest for a specific project, you can edit this [configurati
 
 ~~~
 p = struct(...
- 'projectName',  'some project', ...   % The project's name (also the preferences group name)
- 'validationRootDir', 'some directory path', ...  % Directory containing the 'scripts' and 'data' subdirectories.
- 'alternateFastDataDir',  '',  ...  % Alternate location for the (FAST) data directory. Specify '' to use the default location, i.e., $validationRootDir/data/fast
- 'alternateFullDataDir',  '', ... % % Alternate location for the (FULL) data directory location. Specify '' to use the default location, i.e., $validationRootDir/data/full
- 'clonedWikiLocation',    'some directory path', 'isetbio.wiki'), ... % Local path to the directory where the wiki is cloned. Only relevant for publishing tutorials.
- 'clonedGhPagesLocation', 'some directory path'), ...   % Local path to the directory where the gh-pages repository is cloned. Only relevant for publishing tutorials.
- 'githubRepoURL',         'some URL' ... % Github URL for the project. This is only used for publishing tutorials.
+ 'projectName',          'some project', ...   % The project's name (also the preferences group name)
+ 'validationRootDir',    'some directory path', ...  % Directory containing the 'scripts' and 'data' subdirectories.
+ 'alternateFastDataDir', '',  ...  % Alternate location for the (FAST) data directory. Specify '' to use the default location, i.e., $validationRootDir/data/fast
+ 'alternateFullDataDir', '', ... % % Alternate location for the (FULL) data directory location. Specify '' to use the default location, i.e., $validationRootDir/data/full
+ 'clonedWikiLocation',   'some directory path', 'isetbio.wiki'), ... % Local path to the directory where the wiki is cloned. Only relevant for publishing tutorials.
+ 'clonedGhPagesLocation','some directory path'), ...   % Local path to the directory where the gh-pages repository is cloned. Only relevant for publishing tutorials.
+ 'githubRepoURL',        'some URL' ... % Github URL for the project. This is only used for publishing tutorials.
 );
