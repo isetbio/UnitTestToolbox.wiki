@@ -15,3 +15,7 @@ p = struct(...
  'clonedGhPagesLocation','some directory path'), ... % Local path to the directory where the gh-pages repository is cloned. Only relevant for publishing tutorials.
  'githubRepoURL',        'some URL' ...              % Github URL for the project. This is only used for publishing tutorials.
 );
+
+Once this script is configured, you have to run it once to set these directory and URL locations which are relatively fixed. If some of these are changed, you would have to update the p-struct and re-run this script.
+
+### Project-specific configuration script
