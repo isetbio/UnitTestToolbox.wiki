@@ -17,5 +17,6 @@ p = struct(...
 );
 
 Once this script is configured, you have to run it once to set these directory and URL locations which are relatively fixed. If some of these are changed, you would have to update the p-struct and re-run this script.
+~~~
 
 ### Executive validation script
