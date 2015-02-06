@@ -23,9 +23,11 @@ Once this script is configured, you have to run it once to set the specified dir
 To conduct a validation of some Matlab code you can adapt [this executive validation script template](https://github.com/isetbio/UnitTestToolbox/blob/master/UnitTestDemos/ExecutiveValidationScriptTemplate.m), which is found in the UnitTestDemos folder. In the following we go through this script section by section to explain how things work.
 
 ~~~
+File: /Users/Shared/Matlab/Toolboxes/UnitTestToolbox/UnitTestDemos/ExecutiveValidationScriptTemplate.m
 1: function ExecutiveValidationScriptTemplate
 2: %
 3: 
-4:     %% We will use preferences for the 'isetbioValidation' project - this is project specific
+4:     % Use preferences for the 'isetbioValidation' project
 5:     UnitTest.usePreferencesForProject('isetbioValidation');
+
 ~~~
