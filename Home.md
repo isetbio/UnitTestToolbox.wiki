@@ -1,9 +1,9 @@
 #UnitTestToolbox
 
-The UnitTestToolbox contains a MATLAB class, @UnitTest, that allows the user to validate Matlab code and data. This can be useful to establish that MATLAB code produces same results when run across different machines/architectures, or to examine whether updates to the core functionality of a MATLAB project do not produce results that differ in subtle (or major) ways from those produced by earlier code versions.
+The UnitTestToolbox contains a MATLAB class, @UnitTest, that allows the user to validate Matlab code and data. This can be useful to establish that MATLAB code produces same results when run across different machines/architectures, and/or to assess whether updates to the core functionality of a MATLAB project do not produce results that differ in subtle (or major) ways from those produced by earlier versions.
 
 ### Project-specific configuration script
-To configure the UnitTest for a specific project, you can adapt this [configuration script](https://github.com/isetbio/UnitTestToolbox/blob/master/UnitTestDemos/UnitTestPreferencesTemplate.m) which is found in the UnitTestDemos folder according to the project at hand. Various settings can be adjusted by changing the following p struct
+To configure the UnitTest for a specific project, you can adapt this [configuration script](https://github.com/isetbio/UnitTestToolbox/blob/master/UnitTestDemos/UnitTestPreferencesTemplate.m), found in the UnitTestDemos folder, according to the project at hand. Various settings can be adjusted by changing the following p struct:
 
 ~~~
 p = struct(...
@@ -17,6 +17,7 @@ p = struct(...
 );
 
 ~~~
-Once this script is configured, you have to run it once to set these directory and URL locations which are relatively fixed. If some of these are changed, you would have to update the p-struct and re-run this script.
+Once this script is configured, you have to run it once to set the specified directory and URL locations. If some of these are changed, you would have to update the p-struct and re-run the configuration script.
 
 ### Executive validation script
+To conduct a validation of some Matlab code you can adapt this script which is found in the UnitTestDemos folder.
