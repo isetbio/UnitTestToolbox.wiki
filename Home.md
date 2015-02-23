@@ -22,7 +22,7 @@ Once adapted to the project at hand, the script needs to be run only once. If ce
 ### Executive validation script
 To conduct a validation of a set of Matlab scripts you can adapt [this executive validation script template](https://github.com/isetbio/UnitTestToolbox/blob/master/UnitTestDemos/ExecutiveValidationScriptTemplate.m), which is found in the UnitTestDemos folder. In the following, we go through this script section by section to explain how things work.
 
-**Step1. Specify the preference group name to use - here the 'isetbioValidation' group.**
+1. Specify the preference group name to use - here the 'isetbioValidation' group.**
 Specify that we will use preferences for a specific project, here 'isetbioValidation. If a 'reset' argument is passed, all runtime preferences are reset to their default values. Otherwise, their old values are used.
 ~~~
 1: function ExecutiveValidationScriptTemplate
