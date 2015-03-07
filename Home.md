@@ -196,274 +196,90 @@ UnitTest.validationRecord('PASSED', messageString);
 
 ### Example validation script
 ~~~
-function varargout = v_IrradianceIsomerizations(varargin)
-%
-% Validate ISETBIO-based irradiance/isomerization computations by comparing to PTB-based irradiance/isomerization computations.
-
-    varargout = UnitTest.runValidationRun(@ValidationFunction, nargout, varargin);
-end
-
-%% Function implementing the isetbio validation code
-function ValidationFunction(runTimeParams)
-
-    %% Set computation params
-    fov     = 20;  % need large field
-    roiSize = 5;
-        
-    %% Create a radiance image in ISETBIO
-    scene = sceneCreate('uniform ee');    % Equal energy
-    scene = sceneSet(scene,'name','Equal energy uniform field');
-    scene = sceneSet(scene,'fov', fov);
-    
-    %% Compute the irradiance in ISETBIO
-    %
-    % To make comparison to PTB work, we turn off
-    % off axis correction as well as optical blurring
-    % in the optics.
-    oi     = oiCreate('human');
-    optics = oiGet(oi,'optics');
-    optics = opticsSet(optics,'off axis method','skip');
-    optics = opticsSet(optics,'otf method','skip otf');
-    oi     = oiSet(oi,'optics',optics);
-    oi     = oiCompute(oi,scene);
-
-    %% Define a region of interest starting at the scene's center with size
-    % roiSize x roiSize
-    sz = sceneGet(scene,'size');
-    rect = [sz(2)/2,sz(1)/2,roiSize,roiSize];
-    sceneRoiLocs = ieRoi2Locs(rect);
-    
-    %% Get wavelength and spectral radiance spd data (averaged within the scene ROI) 
-    wave  = sceneGet(scene,'wave');
-    radiancePhotons = sceneGet(scene,'roi mean photons', sceneRoiLocs);
-    radianceEnergy  = sceneGet(scene,'roi mean energy',  sceneRoiLocs); 
-    
-    %% Check spatial uniformity of scene radiance data.
-    % This also verifies that two ways of getting the same information out in isetbio give
-    % the same answer.
-    radianceData = vcGetROIData(scene,sceneRoiLocs,'energy');
-    radianceEnergyCheck = mean(radianceData,1);
-    if (any(radianceEnergy ~= radianceEnergyCheck))
-        **UnitTest.validationRecord**('FUNDAMENTAL_CHECK_FAILED', 'Two ways of extracting mean scene radiance in isetbio do not agree.');
-        return;
-    end
-    radianceUniformityErr = (max(radianceData(:)) - min(radianceData(:)))/mean(radianceData(:));
-    uniformityRadianceTolerance = 0.00001;
-    if (radianceUniformityErr > uniformityRadianceTolerance)
-        message = sprintf('Spatial uniformity of scene radiance is worse than %0.3f%% !!!', 100*uniformityRadianceTolerance);
-        UnitTest.validationRecord('FAILED', message);
-    else
-        message = sprintf('Spatial uniformity of scene radiance is good to at least %0.3f%%',100*uniformityRadianceTolerance);
-        UnitTest.validationRecord('PASSED', message);
-    end
-
-    %% Get wavelength and spectral irradiance spd data (averaged within the scene ROI)
-    % Need to recenter roi when computing from the optical image,
-    % because the optical image is padded to deal with optical blurring at its edge.
-    sz         = oiGet(oi,'size');
-    rect       = [sz(2)/2,sz(1)/2,roiSize,roiSize];
-    oiRoiLocs  = ieRoi2Locs(rect);
-    if (any(wave-oiGet(scene,'wave')))
-        UnitTest.validationRecord('FUNDAMENTAL_CHECK_FAILED', 'Wavelength sampling changed between scene and optical image.');
-        return;
-    end
-    isetbioIrradianceEnergy = oiGet(oi,'roi mean energy', oiRoiLocs);
-    
-    %% Check spatial uniformity of optical image irradiance data.
-    % With optics turned off, we think this should be perfect but it isn't.
-    % It's good to 1%, but not to 0.1%.  This may be why PTB and isetbio
-    % only agree to about 1%.
-    %
-    % This also verifies that two ways of getting the same information out
-    % in isetbio give the same answer.
-    irradianceData = vcGetROIData(oi,oiRoiLocs,'energy');
-    irradianceEnergyCheck = mean(irradianceData,1);
-    if (any(isetbioIrradianceEnergy ~= irradianceEnergyCheck))
-        UnitTest.validationRecord('FUNDAMENTAL_CHECK_FAILED', 'Two ways of extracting mean optical image irradiance in isetbio do not agree.');
-        return;
-    end
-    irradianceUniformityErr = (max(irradianceData(:)) - min(irradianceData(:)))/mean(irradianceData(:));
-    uniformityIrradianceTolerance = 0.01;
-    if (irradianceUniformityErr > uniformityIrradianceTolerance)
-        message = sprintf('Spatial uniformity of optical image irradiance is worse than %0.1f%% !!!', 100*uniformityIrradianceTolerance);
-        UnitTest.validationRecord('FAILED', message);
-    else
-        message = sprintf('Spatial uniformity of optical image irradiance is good to %0.1f%%',100*uniformityIrradianceTolerance);
-        UnitTest.validationRecord('PASSED', message);
-    end
-    UnitTest.extraData('irradianceData',irradianceData);
-    UnitTest.extraData('irradianceUniformityErr',irradianceUniformityErr);
-     
-    %% Get the underlying parameters that are needed from the ISETBIO structures.
-    optics = oiGet(oi,'optics');
-    pupilDiameterMm  = opticsGet(optics,'pupil diameter','mm');
-    focalLengthMm    = opticsGet(optics,'focal length','mm');
-    
-    %% Compute the irradiance in PTB
-    % The PTB calculation is encapsulated in ptb.ConeIsomerizationsFromRadiance.
-    % This routine also returns cone isomerizations, which we will use below to
-    % to validate that computation as well.
-    %
-    % The macular pigment and integration time parameters affect the isomerizations,
-    % but don't affect the irradiance returned by the PTB routine.
-    % The integration time doesn't affect the irradiance, but we need to pass it 
-    macularPigmentOffset = 0;
-    integrationTimeSec   = 0.05;
-    [ptbIsomerizations, ~, ptbPhotoreceptors, ptbIrradiance] = ...
-        ptb.ConeIsomerizationsFromRadiance(radianceEnergy(:), wave(:),...
-        pupilDiameterMm, focalLengthMm, integrationTimeSec,macularPigmentOffset);
-    
-    %% Compare irradiances computed by ISETBIO vs. PTB
-    %
-    % The comparison accounts for a magnification difference in the
-    % computation of retinal irradiance.  The magnification difference
-    % results from how Peter Catrysse implemented the radiance to
-    % irradiance calculation in isetbio versus the simple trig formula used
-    % in PTB. Correcting for this reduces the difference to about 1%
-    % 
-    % It might be useful here to explain how the correction factor is deterimend.
-    % One assumes that the squaring deals with linear dimension to area.
-    % Why the absolute value around the (m), however, is mysterious to DHB.
-    m = opticsGet(optics,'magnification',sceneGet(scene,'distance'));
-    ptbMagCorrectIrradiance = ptbIrradiance(:)/(1+abs(m))^2;
-    
-    %% Numerical check to decide whether we passed.
-    % We are checking against a 1% error.  We also
-    % store the computed values for future comparison via
-    % our validation and check mechanism.
-    tolerance = 0.01;
-    ptbMagCorrectIrradiance = ptbMagCorrectIrradiance(:);
-    isetbioIrradianceEnergy = isetbioIrradianceEnergy(:);
-    difference = ptbMagCorrectIrradiance-isetbioIrradianceEnergy;
-    if (max(abs(difference./isetbioIrradianceEnergy)) > tolerance)
-        message = sprintf('Difference between PTB and isetbio irradiance exceeds tolerance of %0.1f%% !!!', 100*tolerance);
-        UnitTest.validationRecord('FAILED', message);
-    else
-        message = sprintf('PTB and isetbio agree about irradiance to %0.1f%%',100*tolerance);
-        UnitTest.validationRecord('PASSED', message);
-    end
-    % Add validation data
-    UnitTest.extraData('fov', fov);
-    UnitTest.extraData('roiSize', roiSize);
-    UnitTest.extraData('tolerance', tolerance);
-    UnitTest.extraData('magCorrectionFactor',m);
-    UnitTest.extraData('ptbMagCorrectIrradiance', ptbMagCorrectIrradiance);
-    UnitTest.extraData('isetbioIrradianceEnergy',isetbioIrradianceEnergy);
-    
-    % Add extra data
-    UnitTest.extraData('scene', scene);
-    UnitTest.extraData('oi', oi);
-    
-    %% Compare spectral sensitivities used by ISETBIO and PTB.
-    %
-    % The PTB routine above uses the CIE 2-deg standard, which is the
-    % Stockman-Sharpe 2-degree fundamentals.  Apparently, so does ISETBIO.
-    % 
-    % The agreement is good to about a percent.
-    %
-    % Get PTB cones spectral sensitivity, quantal units
-    coneTolerance = 0.01;
-    ptbCones = ptbPhotoreceptors.isomerizationAbsorptance';
-    
-    % Create isetbio sensor object with human cones, and pull out quantal
-    % efficiencies. 
-    sensor = sensorCreate('human');
-    sensor = sensorSet(sensor,'size',oiGet(oi,'size'));
-    sensor = sensorSet(sensor,'noise flag',0);
-    isetbioCones = sensorGet(sensor,'spectral qe');
-    isetbioCones = isetbioCones(:,2:4);
-    
-    % Compare with PTB
-    coneDifference = ptbCones-isetbioCones;
-    coneMean = mean(isetbioCones(:));
-    if (max(abs(coneDifference/coneMean)) > coneTolerance)
-        message = sprintf('Difference between PTB and isetbio cone quantal efficiencies exceeds %0.1f%%!!!',100*coneTolerance);
-        UnitTest.validationRecord('FAILED', message);
-    else
-        message = sprintf('PTB and isetbio agree about cone quantal efficiencies good to %0.1f%%',100*coneTolerance);
-        UnitTest.validationRecord('PASSED', message);
-    end
-    UnitTest.validationData('isetCones',isetbioCones);
-    UnitTest.validationData('ptbCones',ptbCones);
-    UnitTest.extraData('coneTolerance',coneTolerance);
-   
-    %% Compute quantal absorptions
-    %  Still need to:
-    %  1) Get out L, M, S absorptions from the ROI where we get the spectrum
-    %  2) Compare with PTB computation done above.
-    %  3) Work through parameters that might lead to differences
-    %    e.g., cone aperture, integration time, ...
-    sensor = sensorSet(sensor, 'exp time', integrationTimeSec);
-    sensor = sensorCompute(sensor, oi);
-    isetbioIsomerizationsArray = sensorGet(sensor,'photons');
-    
-    % Pull out responses of each cone type within ROI. I am doing this by
-    % brute force, because I can't find quite the right combination of ROI
-    % gets from the sensor image.
-    %
-    % This code should be slicked up by an isetbio pro.  Do I have the
-    % row/col indexing convention of the RoiLocs correct, or reversed?
-    sensorCFA = sensorGet(sensor,'cfa');
-    nLocs = size(oiRoiLocs,1);
-    sumIsomerizations = zeros(3,1);
-    nSummed = zeros(3,1);
-    for jj = 1:nLocs
-        coneType = sensorCFA.pattern(oiRoiLocs(jj,1),oiRoiLocs(jj,2))-1;
-        sumIsomerizations(coneType) = sumIsomerizations(coneType)+isetbioIsomerizationsArray(oiRoiLocs(jj,1),oiRoiLocs(jj,2));
-        nSummed(coneType) = nSummed(coneType) + 1;
-    end
-    isetbioIsomerizations = sumIsomerizations ./ nSummed;
-    
-    %% Adjust answer for differences in collecting area in the two calculations
-    %
-    % PTB specifies cone aperture as the diameter of the inner segment and
-    % assumes a circular aperture, and allows separate specifciation for
-    % each cone type.  ISETBIO specifies square pixels, the same for each
-    % cone type as far as I can tell.
-    %
-    % Since in both cases isomerizations are proportional to area, we can
-    % do the consistency check without too much fuss.
-    %
-    % It's possible we should handle this by setting the areas to be the
-    % same in the two calculations, rather than post-correcting.
-    %
-    % I checked by hand that the axial densities and quantal efficiences in
-    % the two calculations match.
-    ptbConeDiameter = mean(ptbPhotoreceptors.ISdiameter.value);
-    if (any(ptbPhotoreceptors.ISdiameter.value ~= ptbConeDiameter))
-        UnitTest.validationRecord('FUNDAMENTAL_CHECK_FAILED', 'This calculation assumes all entries for PTB ISDiameter the same, but they are not.');
-        return;
-    end
-    ptbConeArea = pi*((ptbConeDiameter/2)^2);
-    pixel = sensorGet(sensor,'pixel');
-    isetbioConeArea = pixelGet(pixel,'width')*pixelGet(pixel,'width')*1e12;
-    ptbAreaCorrectedIsomerizations = (isetbioConeArea/ptbConeArea)*ptbIsomerizations;
-    
-    %% Also need to correct for magnification difference
-    % This follows irradiance correction above.
-    ptbCorrectedIsomerizations = ptbAreaCorrectedIsomerizations/(1+abs(m))^2;
-
-    isomerizationTolerance = 0.01;
-    isomerizationDifference = ptbCorrectedIsomerizations-isetbioIsomerizations;
-    if (max(abs(isomerizationDifference./ptbCorrectedIsomerizations)) > isomerizationTolerance)
-        message = sprintf('Difference between PTB and isetbio isomerizations exceeds %0.1f%%!!!',100*isomerizationTolerance);
-        UnitTest.validationRecord('FAILED', message);
-    else
-        message = sprintf('Difference between PTB and isetbio isomerizations good to %0.1f%%',100*isomerizationTolerance);
-        UnitTest.validationRecord('PASSED', message);
-    end
-    
-    % Add validation data
-    UnitTest.extraData('isomerizationTolerance',isomerizationTolerance);
-    UnitTest.extraData('isetIsomerizations',isetbioIsomerizations);
-    UnitTest.extraData('ptbIsomerizations',ptbIsomerizations);
-    UnitTest.extraData('ptbAreaCorrectedIsomerizations',ptbAreaCorrectedIsomerizations);
-    UnitTest.extraData('ptbCorrectedIsomerizations',ptbCorrectedIsomerizations);
-    UnitTest.extraData('ptbConeArea',ptbConeArea);
-    UnitTest.extraData('isetbioConeArea',ptbConeArea);
-    UnitTest.extraData('ptbPhotoreceptors',ptbPhotoreceptors);
-    
-    % Add extra data
-    UnitTest.extraData('sensor',sensor);
-end
+01: function varargout = v_skeleton(varargin)
+02: %
+03: % Skeleton script containing the minimally required code. Copy and add your ISETBIO validation code.
+04: %
+05: % [THE ONE LINE COMMENT ABOVE WILL GET AUTOPUBLISHED AS THE DESCRIPTION OF
+06: % THIS SCRIPT.]
+07: 
+08:     varargout = UnitTest.runValidationRun(@ValidationFunction, nargout, varargin);
+09: end
+10: 
+11: %% Function implementing the isetbio validation code
+12: function ValidationFunction(runTimeParams)
+13: 
+14:     
+15:     %% Initialize ISETBIO
+16:     s_initISET;
+17:     
+18:     %% Isetbio validation code goes here.  
+19:     
+20:     
+21:     %% Some informative text
+22:     UnitTest.validationRecord('SIMPLE_MESSAGE', 'Skeleton script. Copy and adapt to your needs.');
+23:     
+24:     %% Internal validations
+25:     %
+26:     % Check whether quantity is within tolerance of zero
+27:     quantityOfInterest = randn(100,1)*0.0000001;
+28:     tolerance = 0.000001;
+29:     UnitTest.assertIsZero(quantityOfInterest,'Result',tolerance);
+30:     
+31:     % If you want to do a more complicated comparison, you could write
+32:     % things out more fully along the lines of the commented out code
+33:     % here:
+34:     %
+35:     % if (max(abs(quantityOfInterest) > tolerance))
+36:     %     message = sprintf('Result exceeds specified tolerance (%0.1g). !!!', tolerance);
+37:     %     UnitTest.validationRecord('FAILED', message);
+38:     % else
+39:     %     message = sprintf('Result is within the specified tolerance (%0.1g).', tolerance);
+40:     %     UnitTest.validationRecord('PASSED', message);
+41:     % end
+42:     
+43:     %% Simple assertion
+44:     fundamentalCheckPassed = true;
+45:     UnitTest.assert(fundamentalCheckPassed,'fundamental assertion');
+46:     
+47:     % You can also do a customized assert that only prints on failure
+48:     % as in the commented out code below.  This would also allow you to
+49:     % put a return after the check, to abort trying to go along further.
+50:     % This method produces a more agressive error message and should be
+51:     % reserved only for cases where something is very deeply wrong should
+52:     % the assertion fail.
+53:     % if (~fundamentalCheckPassed)
+54:     %     UnitTest.validationRecord('FUNDAMENTAL_CHECK_FAILED', 'A fundamental check failed');
+55:     % end
+56:         
+57:     
+58:     %% Data for external validations
+59:     dataA = ones(10,20);
+60:     
+61:     % Add validation data - these will be contrasted against the
+62:     % ground truth data with respect to a specified tolerance level
+63:     % and the result will determine whether the validation passes or fails.
+64:     UnitTest.validationData('variableNameForDataA', dataA);
+65:     
+66:     %% Data to keep just because it would be nice to have
+67:     dataB = rand(10,30);
+68:      
+69:     % Add extra data - these will be contrasted against their stored
+70:     % counterpants only when the verbosity level is set to 'med' or higher,
+71:     % and only when running in 'FULL' validation mode.
+72:     % The validation status does not depend on the status of these comparisons.
+73:     % This can be useful for storing variables that have a stochastic component.
+74:     UnitTest.extraData('variableNameForDataB', dataB);
+75:     
+76:     %% Plotting
+77:     if (runTimeParams.generatePlots)
+78:         figure(7);
+79:         clf;
+80:         plot(1:numel(quantityOfInterest ), quantityOfInterest , 'k-');
+81:         hold on;
+82:         plot([1 numel(quantityOfInterest )], tolerance*[1 1], 'r-');
+83:         set(gca, 'YLim', [min(quantityOfInterest ) max([max(quantityOfInterest ) tolerance])*1.1]);
+84:         drawnow;
+85:     end
+86: end
 ~~~
