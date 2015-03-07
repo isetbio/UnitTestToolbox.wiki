@@ -34,7 +34,7 @@ To conduct a validation of a set of Matlab scripts you can adapt [this executive
 5: 
 ~~~
 
-Next, we change some preferences. To see the current UnitTest preferences you can type the following in Matlab's command window: 
+To see the current UnitTest preferences you can type the following in Matlab's command window: 
 ~~~
 UnitTest.listPrefs
 ~~~
@@ -57,4 +57,28 @@ Current UnitTest project is set to : 'isetbioValidation', with the following pre
 	 'clonedGhPagesLocation'   : '/Users/Shared/Matlab/Toolboxes/ISETBIO_GhPages/isetbio'
 	 'githubRepoURL'           : 'http://isetbio.github.io/isetbio'
 	 'generateGroundTruthDataIfNotFound' : true
+~~~
+
+Next, we change some preferences.
+~~~
+07:     %% Run time error behavior
+08:     % valid options are: 'rethrowExceptionAndAbort', 'catchExceptionAndContinue'
+09:     UnitTest.setPref('onRunTimeErrorBehavior', 'catchExceptionAndContinue');
+10:     
+11:     % Plot generation
+12:     UnitTest.setPref('generatePlots',  false); 
+13:     UnitTest.setPref('closeFigsOnInit', true);
+14:     
+15:     % Verbosity Level
+16:     % valid options are: 'none', min', 'low', 'med', 'high', 'max'
+17:     UnitTest.setPref('verbosity', 'med');
+18:     
+19:     % Numeric tolerance for comparison to ground truth data
+20:     UnitTest.setPref('numericTolerance', 500*eps);
+21:     
+22:     % Whether to plot data that do not agree with the ground truth
+23:     UnitTest.setPref('graphMismatchedData', true);
+24:     
+25:     % Print current values of isetbioValidation prefs
+26:     UnitTest.listPrefs();
 ~~~
