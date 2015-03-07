@@ -200,86 +200,86 @@ UnitTest.validationRecord('PASSED', messageString);
 02: %
 03: % Skeleton script containing the minimally required code. Copy and add your ISETBIO validation code.
 04: %
-05: % [THE ONE LINE COMMENT ABOVE WILL GET AUTOPUBLISHED AS THE DESCRIPTION OF
-06: % THIS SCRIPT.]
+05: % ONE LINE COMMENT ABOVE WILL GET AUTOPUBLISHED AS THE DESCRIPTION OF THIS SCRIPT.
+06: 
 07: 
-08:     varargout = UnitTest.runValidationRun(@ValidationFunction, nargout, varargin);
+08:   varargout = UnitTest.runValidationRun(@ValidationFunction, nargout, varargin);
 09: end
 10: 
 11: %% Function implementing the isetbio validation code
 12: function ValidationFunction(runTimeParams)
 13: 
 14:     
-15:     %% Initialize ISETBIO
-16:     s_initISET;
+15:  %% Initialize ISETBIO
+16:  s_initISET;
 17:     
-18:     %% Isetbio validation code goes here.  
+18:  %% Isetbio validation code goes here.  
 19:     
 20:     
-21:     %% Some informative text
-22:     UnitTest.validationRecord('SIMPLE_MESSAGE', 'Skeleton script. Copy and adapt to your needs.');
+21:  %% Some informative text
+22:  UnitTest.validationRecord('SIMPLE_MESSAGE', 'Skeleton script. Copy and adapt to your needs.');
 23:     
-24:     %% Internal validations
-25:     %
-26:     % Check whether quantity is within tolerance of zero
-27:     quantityOfInterest = randn(100,1)*0.0000001;
-28:     tolerance = 0.000001;
-29:     UnitTest.assertIsZero(quantityOfInterest,'Result',tolerance);
+24:  %% Internal validations
+25:  %
+26:  % Check whether quantity is within tolerance of zero
+27:  quantityOfInterest = randn(100,1)*0.0000001;
+28:  tolerance = 0.000001;
+29:  UnitTest.assertIsZero(quantityOfInterest,'Result',tolerance);
 30:     
-31:     % If you want to do a more complicated comparison, you could write
-32:     % things out more fully along the lines of the commented out code
-33:     % here:
-34:     %
-35:     % if (max(abs(quantityOfInterest) > tolerance))
-36:     %     message = sprintf('Result exceeds specified tolerance (%0.1g). !!!', tolerance);
-37:     %     UnitTest.validationRecord('FAILED', message);
-38:     % else
-39:     %     message = sprintf('Result is within the specified tolerance (%0.1g).', tolerance);
-40:     %     UnitTest.validationRecord('PASSED', message);
-41:     % end
+31:  % If you want to do a more complicated comparison, you could write
+32:  % things out more fully along the lines of the commented out code
+33:  % here:
+34:  %
+35:  % if (max(abs(quantityOfInterest) > tolerance))
+36:  %     message = sprintf('Result exceeds specified tolerance (%0.1g). !!!', tolerance);
+37:  %     UnitTest.validationRecord('FAILED', message);
+38:  % else
+39:  %     message = sprintf('Result is within the specified tolerance (%0.1g).', tolerance);
+40:  %     UnitTest.validationRecord('PASSED', message);
+41:  % end
 42:     
-43:     %% Simple assertion
-44:     fundamentalCheckPassed = true;
-45:     UnitTest.assert(fundamentalCheckPassed,'fundamental assertion');
+43:  %% Simple assertion
+44:  fundamentalCheckPassed = true;
+45:  UnitTest.assert(fundamentalCheckPassed,'fundamental assertion');
 46:     
-47:     % You can also do a customized assert that only prints on failure
-48:     % as in the commented out code below.  This would also allow you to
-49:     % put a return after the check, to abort trying to go along further.
-50:     % This method produces a more agressive error message and should be
-51:     % reserved only for cases where something is very deeply wrong should
-52:     % the assertion fail.
-53:     % if (~fundamentalCheckPassed)
-54:     %     UnitTest.validationRecord('FUNDAMENTAL_CHECK_FAILED', 'A fundamental check failed');
-55:     % end
+47:  % You can also do a customized assert that only prints on failure
+48:  % as in the commented out code below.  This would also allow you to
+49:  % put a return after the check, to abort trying to go along further.
+50:  % This method produces a more agressive error message and should be
+51:  % reserved only for cases where something is very deeply wrong should
+52:  % the assertion fail.
+53:  % if (~fundamentalCheckPassed)
+54:  %     UnitTest.validationRecord('FUNDAMENTAL_CHECK_FAILED', 'A fundamental check failed');
+55:  % end
 56:         
 57:     
-58:     %% Data for external validations
-59:     dataA = ones(10,20);
+58:  %% Data for external validations
+59:  dataA = ones(10,20);
 60:     
-61:     % Add validation data - these will be contrasted against the
-62:     % ground truth data with respect to a specified tolerance level
-63:     % and the result will determine whether the validation passes or fails.
-64:     UnitTest.validationData('variableNameForDataA', dataA);
+61:  % Add validation data - these will be contrasted against the
+62:  % ground truth data with respect to a specified tolerance level
+63:  % and the result will determine whether the validation passes or fails.
+64:  UnitTest.validationData('variableNameForDataA', dataA);
 65:     
-66:     %% Data to keep just because it would be nice to have
-67:     dataB = rand(10,30);
+66:  %% Data to keep just because it would be nice to have
+67:  dataB = rand(10,30);
 68:      
-69:     % Add extra data - these will be contrasted against their stored
-70:     % counterpants only when the verbosity level is set to 'med' or higher,
-71:     % and only when running in 'FULL' validation mode.
-72:     % The validation status does not depend on the status of these comparisons.
-73:     % This can be useful for storing variables that have a stochastic component.
-74:     UnitTest.extraData('variableNameForDataB', dataB);
+69:  % Add extra data - these will be contrasted against their stored
+70:  % counterpants only when the verbosity level is set to 'med' or higher,
+71:  % and only when running in 'FULL' validation mode.
+72:  % The validation status does not depend on the status of these comparisons.
+73:  % This can be useful for storing variables that have a stochastic component.
+74:  UnitTest.extraData('variableNameForDataB', dataB);
 75:     
-76:     %% Plotting
-77:     if (runTimeParams.generatePlots)
-78:         figure(7);
-79:         clf;
-80:         plot(1:numel(quantityOfInterest ), quantityOfInterest , 'k-');
-81:         hold on;
-82:         plot([1 numel(quantityOfInterest )], tolerance*[1 1], 'r-');
-83:         set(gca, 'YLim', [min(quantityOfInterest ) max([max(quantityOfInterest ) tolerance])*1.1]);
-84:         drawnow;
-85:     end
+76:  %% Plotting
+77:  if (runTimeParams.generatePlots)
+78:      figure(7);
+79:      clf;
+80:      plot(1:numel(quantityOfInterest ), quantityOfInterest , 'k-');
+81:      hold on;
+82:      plot([1 numel(quantityOfInterest )], tolerance*[1 1], 'r-');
+83:      set(gca, 'YLim', [min(quantityOfInterest ) max([max(quantityOfInterest ) tolerance])*1.1]);
+84:      drawnow;
+85:  end
 86: end
 ~~~
