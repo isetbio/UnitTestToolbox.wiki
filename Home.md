@@ -116,11 +116,11 @@ vScriptsList = {...
 ~~~
 
 Finally, we specify what kind of validation to perform. There are four types of validation:
-*  `RUN_TIME_ERRORS_ONLY`, to test whether the scripts run without any runtime errors, without validating the generate data,
-* `FAST`, which validates whether the hash of the generated data agree with that of the ground truth,
+*  `RUN_TIME_ERRORS_ONLY`, to test whether the scripts run without any runtime errors, without validating the generated data,
+* `FAST`, which first truncates the generated data to 9 decimal digits and subsequently validates whether the hash of the truncated data agree with that of the ground truth,
 * `FULL`, which validates fully the generated data against the ground truth and identifies any fields whose values deviate from those of the ground truth,
 * `PUBLISH`, which does a `FULL` validation and publishes the scripts in the gh-pages repository of the project. 
-Below you can see how to conduct the different validation types.
+Below you can see how to conduct the four different validation types.
 ~~~
 %% How to validate
 % Run a RUN_TIME_ERRORS_ONLY validation session
@@ -139,3 +139,14 @@ Below you can see how to conduct the different validation types.
 % promped to select one of the available modes.
 % UnitTest.runValidationSession(vScriptsList);
 ~~~
+
+### Converting a Matlab script to a function suitable for management by a UnitTest object.
+This section describes how to craft validation scripts so that can be managed by @UnitTest objects. All @UnitTest-manageable scripts must contain a **wrapper** function followed by the **validation** function, which contains the original Matlab script together with calls to UnitTest methods for logging data.
+
+#### The wrapper function
+
+#### The validation function
+
+ 
+### Types of validation checks
+The UnitTest class provides two mechanisms with which scripts can log data and messages to the managing UnitTest object. One mechanism logs data for external validation, i.e., for comparison of the generated data with the ground truth. The other mechanism logs results of internal validations conducted within the script itself.
