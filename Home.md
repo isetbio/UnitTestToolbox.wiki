@@ -114,3 +114,23 @@ vScriptsList = {...
    {fullfile(rootDir, 'scripts', 'codedevscripts', 'v_skeleton.m'), struct('generatePlots', false) }
 };
 ~~~
+
+Finally we specify what kind of validation to perform. Below you can see all the available options.
+~~~
+%% How to validate
+% Run a RUN_TIME_ERRORS_ONLY validation session
+% UnitTest.runValidationSession(vScriptsList, 'RUN_TIME_ERRORS_ONLY')
+    
+% Or run a FAST validation session (comparing SHA-256 hash keys of the data)
+% UnitTest.runValidationSession(vScriptsList, 'FAST');
+    
+% Or run a FULL validation session (comparing actual data)
+% UnitTest.runValidationSession(vScriptsList, 'FULL');
+    
+% Or run a PUBLISH validation session (comparing actual data and update github wiki)
+% UnitTest.runValidationSession(vScriptsList, 'PUBLISH);
+    
+% Or run a validation session without a specified mode. You will be
+% promped to select one of the available modes.
+% UnitTest.runValidationSession(vScriptsList);
+~~~
