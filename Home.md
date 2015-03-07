@@ -84,16 +84,14 @@ Next, we change some preferences.
 ~~~
 After the desired preferences are set, we proceed with specifying the set of scripts to validate.
 You can choose to validate scripts in select directories as follows:
-~~~
+~~~      
+% Get the validation rootDir
+rootDir = UnitTest.getPref('validationRootDir');
+
 % List of script directories to validate. Each entry contains a cell array with 
 % with a validation script directory and an optional struct with
 % prefs that override the corresponding isetbioValidation prefs.
 % At the moment only the 'generatePlots' pref can be overriden.
-        
-% Get the validation rootDir
-rootDir = UnitTest.getPref('validationRootDir');
-
-% List of script directories to validate
 vScriptsList = {...
    {fullfile(rootDir, 'scripts', 'color')} ... 
    {fullfile(rootDir, 'scripts', 'cones')} ... 
@@ -105,7 +103,12 @@ or you can validate a set of scripts as follows:
 ~~~
 % Get rootDir
 rootDir = UnitTest.getPref('validationRootDir');
-        
+
+% List of scripts to validate. 
+% Each entry contains a cell array with 
+% with a script name and an optional struct with
+% prefs that override the corresponding isetbioValidation prefs.
+% At the moment only the generatePlots pref can be overriden.
 vScriptsList = {...
    {fullfile(rootDir, 'scripts', 'color', 'v_stockman2xyz.m')}
    {fullfile(rootDir, 'scripts', 'codedevscripts', 'v_skeleton.m'), struct('generatePlots', false) }
