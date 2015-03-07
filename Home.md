@@ -29,7 +29,7 @@ This script is typically run only once. If one of the above settings is changed,
 ### Executive validation script
 To conduct a validation of a set of Matlab scripts you can adapt [this executive validation script template](https://github.com/isetbio/UnitTestToolbox/blob/master/UnitTestDemos/ExecutiveValidationScriptTemplate.m), which is also found in the UnitTestDemos folder. In the following, we go through this script section by section to explain how things work.
 
-We begin by specifying the project name whose preferences we will use,  here the 'isetbioValidation' project. If a second argument is passed and set to 'reset', all preferences are reset to their default values. If no second argument is passed, the existing preferences for the specified project will be used.
+We begin by specifying the project name,  here the 'isetbioValidation' project. If a second argument is passed and set to 'reset', all preferences are reset to their default values. If no second argument is passed, the existing preferences for the specified project will be used.
 ~~~
 1: function ExecutiveValidationScriptTemplate
 2: 
@@ -120,28 +120,28 @@ vScriptsList = {...
 ~~~
 
 Finally, we specify what kind of validation to perform. There are four types of validation:
-*  `RUN_TIME_ERRORS_ONLY`, to test whether the scripts run without any runtime errors, without validating the generated data,
-* `FAST`, which first truncates the generated data to 9 decimal digits and subsequently validates whether the hash of the truncated data agree with that of the ground truth,
-* `FULL`, which validates fully the generated data against the ground truth and identifies any fields whose values deviate from those of the ground truth,
+*  `RUN_TIME_ERRORS_ONLY`, which tests whether the scripts run without any runtime errors, without validating any generated data,
+* `FAST`, which first truncates the generated validation data to 9 decimal digits and subsequently checks whether the hash of the truncated data agree with that of the ground truth,
+* `FULL`, which fully compares the generated validation data against the ground truth and identifies any data whose values deviate from those of the ground truth,
 * `PUBLISH`, which does a `FULL` validation and publishes the scripts in the gh-pages repository of the project. 
-Below you can see how to conduct the four different validation types.
+The four different validation types can be conducted as follows:
 ~~~
 %% How to validate
 % Run a RUN_TIME_ERRORS_ONLY validation session
-% UnitTest.runValidationSession(vScriptsList, 'RUN_TIME_ERRORS_ONLY')
+UnitTest.runValidationSession(vScriptsList, 'RUN_TIME_ERRORS_ONLY')
     
 % Or run a FAST validation session (comparing SHA-256 hash keys of the data)
-% UnitTest.runValidationSession(vScriptsList, 'FAST');
+UnitTest.runValidationSession(vScriptsList, 'FAST');
     
 % Or run a FULL validation session (comparing actual data)
-% UnitTest.runValidationSession(vScriptsList, 'FULL');
+UnitTest.runValidationSession(vScriptsList, 'FULL');
     
 % Or run a PUBLISH validation session (comparing actual data and update github wiki)
-% UnitTest.runValidationSession(vScriptsList, 'PUBLISH);
+UnitTest.runValidationSession(vScriptsList, 'PUBLISH);
     
 % Or run a validation session without a specified mode. You will be
 % promped to select one of the available modes.
-% UnitTest.runValidationSession(vScriptsList);
+UnitTest.runValidationSession(vScriptsList);
 ~~~
 
 ### Converting a Matlab script to a validation function suitable for management by a UnitTest object.
