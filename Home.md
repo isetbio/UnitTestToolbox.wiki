@@ -42,7 +42,7 @@ This will print something like this:
 ~~~
 Current UnitTest project is set to : 'isetbioValidation', with the following preferences:
 	 'onRunTimeErrorBehavior'  : 'catchExceptionAndContinue'
-	 'generatePlots'           : false
+	 'generatePlots'           : true
 	 'closeFigsOnInit'         : true
 	 'verbosity'               : 'high'
 	 'numericTolerance'        : 1.11022e-13
@@ -81,4 +81,33 @@ Next, we change some preferences.
 24:     
 25:     % Print current values of isetbioValidation prefs
 26:     UnitTest.listPrefs();
+~~~
+After the desired preferences are set, we proceed with specifying the set of scripts to validate.
+You can choose to validate scripts in select directories as follows:
+~~~
+% List of script directories to validate. Each entry contains a cell array with 
+% with a validation script directory and an optional struct with
+% prefs that override the corresponding isetbioValidation prefs.
+% At the moment only the 'generatePlots' pref can be overriden.
+        
+% Get the validation rootDir
+rootDir = UnitTest.getPref('validationRootDir');
+
+% List of script directories to validate
+vScriptsList = {...
+   {fullfile(rootDir, 'scripts', 'color')} ... 
+   {fullfile(rootDir, 'scripts', 'cones')} ... 
+   {fullfile(rootDir, 'scripts', 'human')} ... 
+   {fullfile(rootDir, 'scripts', 'codedevscripts'), struct('generatePlots', false) } ...
+};
+~~~
+or you can validate a set of scripts as follows:
+~~~
+% Get rootDir
+rootDir = UnitTest.getPref('validationRootDir');
+        
+vScriptsList = {...
+   {fullfile(rootDir, 'scripts', 'color', 'v_stockman2xyz.m')}
+   {fullfile(rootDir, 'scripts', 'codedevscripts', 'v_skeleton.m'), struct('generatePlots', false) }
+};
 ~~~
