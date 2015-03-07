@@ -140,29 +140,54 @@ Below you can see how to conduct the four different validation types.
 % UnitTest.runValidationSession(vScriptsList);
 ~~~
 
-### Converting a Matlab script to a function suitable for management by a UnitTest object.
-This section describes how to craft validation scripts so that can be managed by @UnitTest objects. All @UnitTest-manageable scripts must contain a **wrapper** function followed by the **validation** function, which contains the original Matlab code to be validated. Interspersed amongst the evaluation code are calls to @UnitTest methods for logging data and messages to the managing @UnitTest object. The following structure must be followed:
+### Converting a Matlab script to a validation function suitable for management by a UnitTest object.
+This section describes how to convert matlab scripts into UnitTest object manageable functions. All such functions must contain a **wrapper** function followed by a **validation** function. 
+
+#### The wrapper function
+The purpose of the wrapper function is to call the validation function and to setup a communication channel between the validation function and the managing @UnitTest object. This wrapper function also ensures that the validation script can be run in stand-alone mode, i.e., without being managed by a @UnitTest object. 
+
+#### The validation function
+The validation function contains the original Matlab script that is to be validated with interspersed calls to @UnitTest methods for logging validation data and messages back to the managing @UnitTest object. 
+
+The following structure must be followed:
 ~~~
 function varargout = v_computeSomething(varargin)
 %
-% One line comment, describing the types of computation performed by this script
+% Single line documentation script, describing the types of computation performed by this script. This information appears in the project's github site when run in 'PUBLISH'  mode.
 %
     varargout = UnitTest.runValidationRun(@ValidationFunction, nargout, varargin);
 end
 
 %% Actual validation code
 function ValidationFunction(runTimeParams)
-
-matlab code and UnitTest commands
-...
-
+   ...
+   matlab code and calls to UnitTest methods for logging validation data and messages
+   ...
 end
-
 ~~~
-#### The wrapper function
 
-#### The validation function
+The UnitTest class allows two types of data logging:
+* *validation data*, which are used for the external checks against the ground truth
+* *extra data*, which are additional data, not used during the validation, but nevertheless stored in the ground truth as reference data. 
 
- 
-### Types of validation checks
-The UnitTest class provides two mechanisms with which scripts can log data and messages to the managing UnitTest object. One mechanism logs data for external validation, i.e., for comparison of the generated data with the ground truth. The other mechanism logs results of internal validations conducted within the script itself.
+Data logging is achieved by the following calls:
+~~~
+UnitTest.validationData(fieldName, fieldValue);
+UnitTest.extraData(fieldName, fieldValue);
+~~~
+
+The UnitTest class also allows various types of message logging. The following message types are available:
+* simple messages with no special status,
+* messages indicating that a fundamental internal check failed
+* messages indicating that an internal check failed
+* messages indicating that an internal check passed
+
+Message logging is achieved by the following calls:
+~~~
+UnitTest.validationRecord('SIMPLE_MESSAGE', messageString);
+UnitTest.validationRecord('FUNDAMENTAL_CHECK_FAILED', messageString);
+UnitTest.validationRecord('FAILED', messageString);
+UnitTest.validationRecord('PASSED', messageString);
+~~~
+
+### Example validation script
