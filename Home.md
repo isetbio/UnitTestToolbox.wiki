@@ -244,7 +244,7 @@ function ValidationFunction(runTimeParams)
     radianceData = vcGetROIData(scene,sceneRoiLocs,'energy');
     radianceEnergyCheck = mean(radianceData,1);
     if (any(radianceEnergy ~= radianceEnergyCheck))
-        UnitTest.validationRecord('FUNDAMENTAL_CHECK_FAILED', 'Two ways of extracting mean scene radiance in isetbio do not agree.');
+        **UnitTest.validationRecord**('FUNDAMENTAL_CHECK_FAILED', 'Two ways of extracting mean scene radiance in isetbio do not agree.');
         return;
     end
     radianceUniformityErr = (max(radianceData(:)) - min(radianceData(:)))/mean(radianceData(:));
