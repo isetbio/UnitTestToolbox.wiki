@@ -116,10 +116,10 @@ vScriptsList = {...
 ~~~
 
 Finally, we specify what kind of validation to perform. There are four types of validation:
-1. `RUN_TIME_ERRORS_ONLY`, to test whether the scripts run without any runtime errors, without validating the generate data,
-2. `FAST`, which validates whether the hash of the generated data agree with that of the ground truth,
-3. `FULL`, which validates fully the generated data against the ground truth and identifies any fields whose values deviate from those of the ground truth,
-4. `PUBLISH`, which does a `FULL` validation and publishes the scripts in the gh-pages repository of the project. 
+*  `RUN_TIME_ERRORS_ONLY`, to test whether the scripts run without any runtime errors, without validating the generate data,
+* `FAST`, which validates whether the hash of the generated data agree with that of the ground truth,
+* `FULL`, which validates fully the generated data against the ground truth and identifies any fields whose values deviate from those of the ground truth,
+* `PUBLISH`, which does a `FULL` validation and publishes the scripts in the gh-pages repository of the project. 
 Below you can see how to conduct the different validation types.
 ~~~
 %% How to validate
