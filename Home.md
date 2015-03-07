@@ -141,8 +141,24 @@ Below you can see how to conduct the four different validation types.
 ~~~
 
 ### Converting a Matlab script to a function suitable for management by a UnitTest object.
-This section describes how to craft validation scripts so that can be managed by @UnitTest objects. All @UnitTest-manageable scripts must contain a **wrapper** function followed by the **validation** function, which contains the original Matlab script together with calls to UnitTest methods for logging data.
+This section describes how to craft validation scripts so that can be managed by @UnitTest objects. All @UnitTest-manageable scripts must contain a **wrapper** function followed by the **validation** function, which contains the original Matlab code to be validated. Interspersed amongst the evaluation code are calls to @UnitTest methods for logging data and messages to the managing @UnitTest object. The following structure must be followed:
+~~~
+function varargout = v_computeSomething(varargin)
+%
+% One line comment, describing the types of computation performed by this script
+%
+    varargout = UnitTest.runValidationRun(@ValidationFunction, nargout, varargin);
+end
 
+%% Actual validation code
+function ValidationFunction(runTimeParams)
+
+matlab code and UnitTest commands
+...
+
+end
+
+~~~
 #### The wrapper function
 
 #### The validation function
