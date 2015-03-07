@@ -20,7 +20,7 @@ p = struct(...
 
 This script is typically run only once. If one of the above settings is changed, the script would need to be rerun. The `generateGroundTruthDataIfNotFound` flag should set to true only by the project developer(s) when they need to generate new ground truth data.
 
-**Non-developer users should never enable the generateGroundTruthDataIfNotFound flag.**
+**Non-developer users should not enable the 'generateGroundTruthDataIfNotFound' flag.**
 
 ### Executive validation script
 To conduct a validation of a set of Matlab scripts you can adapt [this executive validation script template](https://github.com/isetbio/UnitTestToolbox/blob/master/UnitTestDemos/ExecutiveValidationScriptTemplate.m), which is also found in the UnitTestDemos folder. In the following, we go through this script section by section to explain how things work.
