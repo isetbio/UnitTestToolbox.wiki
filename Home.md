@@ -25,7 +25,7 @@ This script is typically run only once. If one of the above settings is changed,
 ### Executive validation script
 To conduct a validation of a set of Matlab scripts you can adapt [this executive validation script template](https://github.com/isetbio/UnitTestToolbox/blob/master/UnitTestDemos/ExecutiveValidationScriptTemplate.m), which is also found in the UnitTestDemos folder. In the following, we go through this script section by section to explain how things work.
 
-1. Specify the project name whose preferences we will use. Here we specify the 'isetbioValidation' project. If a second argument is passed and set to 'reset', all preferences are reset to their default values. If no second argument is passed, the existing preferences for the specified project will be used.
+We begin by specifying the project name whose preferences we will use,  here the 'isetbioValidation' project. If a second argument is passed and set to 'reset', all preferences are reset to their default values. If no second argument is passed, the existing preferences for the specified project will be used.
 ~~~
 1: function ExecutiveValidationScriptTemplate
 2: 
@@ -59,7 +59,7 @@ Current UnitTest project is set to : 'isetbioValidation', with the following pre
 	 'generateGroundTruthDataIfNotFound' : true
 ~~~
 
-Next, we change some preferences.
+Next, we can change some of these preferences.
 ~~~
 07:     %% Run time error behavior
 08:     % valid options are: 'rethrowExceptionAndAbort', 'catchExceptionAndContinue'
@@ -82,8 +82,8 @@ Next, we change some preferences.
 25:     % Print current values of isetbioValidation prefs
 26:     UnitTest.listPrefs();
 ~~~
-After the desired preferences are set, we proceed with specifying the set of scripts to validate.
-You can choose to validate scripts in select directories as follows:
+After the preferences are set, we proceed with specifying the set of scripts to validate.
+We can choose to validate scripts in select directories as follows:
 ~~~      
 % Get the validation rootDir
 rootDir = UnitTest.getPref('validationRootDir');
@@ -99,7 +99,7 @@ vScriptsList = {...
    {fullfile(rootDir, 'scripts', 'codedevscripts'), struct('generatePlots', false) } ...
 };
 ~~~
-or you can validate a set of scripts as follows:
+Alternatively, we can choose to validate individual scripts as follows:
 ~~~
 % Get rootDir
 rootDir = UnitTest.getPref('validationRootDir');
@@ -115,7 +115,12 @@ vScriptsList = {...
 };
 ~~~
 
-Finally we specify what kind of validation to perform. Below you can see all the available options.
+Finally, we specify what kind of validation to perform. There are four types of validation:
+1. `RUN_TIME_ERRORS_ONLY`, to test whether the scripts run without any runtime errors, without validating the generate data,
+2. `FAST`, which validates whether the hash of the generated data agree with that of the ground truth,
+3. `FULL`, which validates fully the generated data against the ground truth and identifies any fields whose values deviate from those of the ground truth,
+4. `PUBLISH`, which does a `FULL` validation and publishes the scripts in the gh-pages repository of the project. 
+Below you can see how to conduct the different validation types.
 ~~~
 %% How to validate
 % Run a RUN_TIME_ERRORS_ONLY validation session
