@@ -26,7 +26,7 @@ This script is typically run only once. If one of the above settings is changed,
 
 ***
 
-Non-developer users should not enable the 'generateGroundTruthDataIfNotFound' flag.**
+**Non-developer users should not enable the 'generateGroundTruthDataIfNotFound' flag.**
 
 ***
 
