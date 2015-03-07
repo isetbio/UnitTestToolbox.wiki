@@ -151,9 +151,9 @@ This section describes how to convert matlab scripts into UnitTest object manage
 The purpose of the wrapper function is to call the validation function and to setup a communication channel between the validation function and the managing @UnitTest object. This wrapper function also ensures that the validation script can be run in stand-alone mode, i.e., without being managed by a @UnitTest object. 
 
 #### The validation function
-The validation function contains the original Matlab script that is to be validated with interspersed calls to @UnitTest methods for logging validation data and messages back to the managing @UnitTest object. 
+The validation function contains the original Matlab script that is to be validated with interspersed calls to @UnitTest methods for logging validation data and messages to the managing @UnitTest object. 
 
-The following structure must be followed:
+The following programming structure must be followed:
 ~~~
 function varargout = v_computeSomething(varargin)
 %
