@@ -181,7 +181,7 @@ UnitTest.extraData(fieldName, fieldValue);
 ~~~
 
 The UnitTest class also allows various types of message logging. The following message types are available:
-* simple messages with no special status,
+* simple informative messages with no special status,
 * messages indicating that a fundamental internal check failed
 * messages indicating that an internal check failed
 * messages indicating that an internal check passed
