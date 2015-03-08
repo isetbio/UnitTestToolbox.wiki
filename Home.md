@@ -123,7 +123,7 @@ Finally, we specify what kind of validation to perform. There are four types of 
 *  `RUN_TIME_ERRORS_ONLY`, which tests whether the scripts run without any runtime errors, without validating any generated data,
 * `FAST`, which first truncates the generated validation data to 9 decimal digits and subsequently checks whether the hash of the truncated data agree with that of the ground truth,
 * `FULL`, which fully compares the generated validation data against the ground truth and identifies any data whose values deviate from those of the ground truth,
-* `PUBLISH`, which does a `FULL` validation and publishes the scripts in the gh-pages repository of the project. 
+* `PUBLISH`, which does a `FULL` validation and publishes the executed scripts and their output in the gh-pages repository of the project. 
 The four different validation types can be conducted as follows:
 ~~~
 %% How to validate
