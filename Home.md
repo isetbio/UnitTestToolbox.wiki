@@ -39,60 +39,35 @@ To conduct a validation of a set of Matlab scripts you can adapt [this executive
 
 We begin by specifying the project name,  here the 'theProject' project. If a second argument is passed and set to 'reset', all preferences are reset to their default values. If no second argument is passed, the existing preferences for the specified project will be used.
 ~~~
-1: function ExecutiveValidationScriptTemplate
-2: 
-3:     % Use preferences for the 'theProject' project
-4:     UnitTest.usePreferencesForProject('theProject', 'reset');
-5: 
+function ExecutiveValidationScriptTemplate
+
+  % Use preferences for the 'theProject' project
+  UnitTest.usePreferencesForProject('theProject', 'reset');
 ~~~
 
 To see the current UnitTest preferences you can type the following in Matlab's command window: 
 ~~~
 UnitTest.listPrefs
 ~~~
-This will print something like this:
-~~~
-Current UnitTest project is set to : 'isetbioValidation', with the following preferences:
-	 'onRunTimeErrorBehavior'  : 'catchExceptionAndContinue'
-	 'generatePlots'           : true
-	 'closeFigsOnInit'         : true
-	 'verbosity'               : 'high'
-	 'numericTolerance'        : 1.11022e-13
-	 'graphMismatchedData'     : true
-	 'compareStringFields'     : false
-	 'projectSpecificPreferences' : backup of project specific options
-	 'projectName'             : 'isetbioValidation'
-	 'validationRootDir'       : '/Users/Shared/Matlab/Toolboxes/isetbio/validation'
-	 'alternateFastDataDir'    : ''
-	 'alternateFullDataDir'    : '/Users1/Shared/Dropbox/ISETBIOFullValidationData'
-	 'clonedWikiLocation'      : '/Users/Shared/Matlab/Toolboxes/ISETBIO_Wiki/isetbio.wiki'
-	 'clonedGhPagesLocation'   : '/Users/Shared/Matlab/Toolboxes/ISETBIO_GhPages/isetbio'
-	 'githubRepoURL'           : 'http://isetbio.github.io/isetbio'
-	 'generateGroundTruthDataIfNotFound' : true
-~~~
-
 Next, we can change some of these preferences.
 ~~~
-07:     %% Run time error behavior
-08:     % valid options are: 'rethrowExceptionAndAbort', 'catchExceptionAndContinue'
-09:     UnitTest.setPref('onRunTimeErrorBehavior', 'catchExceptionAndContinue');
-10:     
-11:     % Plot generation
-12:     UnitTest.setPref('generatePlots',  false); 
-13:     UnitTest.setPref('closeFigsOnInit', true);
-14:     
-15:     % Verbosity Level
-16:     % valid options are: 'none', min', 'low', 'med', 'high', 'max'
-17:     UnitTest.setPref('verbosity', 'med');
-18:     
-19:     % Numeric tolerance for comparison to ground truth data
-20:     UnitTest.setPref('numericTolerance', 500*eps);
-21:     
-22:     % Whether to plot data that do not agree with the ground truth
-23:     UnitTest.setPref('graphMismatchedData', true);
-24:     
-25:     % Print current values of isetbioValidation prefs
-26:     UnitTest.listPrefs();
+%% Run time error behavior
+% valid options are: 'rethrowExceptionAndAbort', 'catchExceptionAndContinue'
+UnitTest.setPref('onRunTimeErrorBehavior', 'catchExceptionAndContinue');
+    
+%% Plot generation
+UnitTest.setPref('generatePlots',  false); 
+UnitTest.setPref('closeFigsOnInit', true);
+    
+%% Verbosity Level
+% valid options are: 'none', min', 'low', 'med', 'high', 'max'
+UnitTest.setPref('verbosity', 'med');
+    
+%% Numeric tolerance for comparison to ground truth data
+UnitTest.setPref('numericTolerance', 500*eps);
+    
+%% Whether to plot data that do not agree with the ground truth
+UnitTest.setPref('graphMismatchedData', true);
 ~~~
 After the preferences are set, we proceed with specifying the set of scripts to validate.
 We can choose to validate scripts in select directories as follows:
@@ -132,24 +107,24 @@ Finally, we specify what kind of validation to perform. There are four types of 
 * `FAST`, which first truncates the generated validation data to 9 decimal digits and subsequently checks whether the hash of the truncated data agree with that of the ground truth,
 * `FULL`, which fully compares the generated validation data against the ground truth and identifies any data whose values deviate from those of the ground truth,
 * `PUBLISH`, which does a `FULL` validation and publishes the executed scripts and their output in the gh-pages repository of the project. 
-The four different validation types can be conducted as follows:
+The four different validation types can be conducted as follows. Uncomment the one that suits you best.
 ~~~
 %% How to validate
 % Run a RUN_TIME_ERRORS_ONLY validation session
-UnitTest.runValidationSession(vScriptsList, 'RUN_TIME_ERRORS_ONLY')
+%UnitTest.runValidationSession(vScriptsList, 'RUN_TIME_ERRORS_ONLY')
     
 % Or run a FAST validation session (comparing SHA-256 hash keys of the data)
-UnitTest.runValidationSession(vScriptsList, 'FAST');
+%UnitTest.runValidationSession(vScriptsList, 'FAST');
     
 % Or run a FULL validation session (comparing actual data)
-UnitTest.runValidationSession(vScriptsList, 'FULL');
+%UnitTest.runValidationSession(vScriptsList, 'FULL');
     
 % Or run a PUBLISH validation session (comparing actual data and update github wiki)
-UnitTest.runValidationSession(vScriptsList, 'PUBLISH);
+%UnitTest.runValidationSession(vScriptsList, 'PUBLISH);
     
 % Or run a validation session without a specified mode. You will be
 % promped to select one of the available modes.
-UnitTest.runValidationSession(vScriptsList);
+%UnitTest.runValidationSession(vScriptsList);
 ~~~
 
 ### Converting a Matlab script to a validation function suitable for management by a UnitTest object.
