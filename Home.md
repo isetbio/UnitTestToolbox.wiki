@@ -35,14 +35,14 @@ This script is typically run only once. If one setting is changed the script wou
 ***
 
 ### Executive validation script
-To conduct a validation of a set of Matlab scripts you can adapt [this executive validation script template](https://github.com/isetbio/UnitTestToolbox/blob/master/UnitTestDemos/ExecutiveValidationScriptTemplate.m), which is also found in the UnitTestDemos folder. In the following, we go through this script section by section to explain how things work.
+To conduct a validation of a set of Matlab scripts you can adapt [this executive validation script template](https://github.com/isetbio/UnitTestToolbox/blob/master/UnitTestTools/ExecutiveValidationScriptTemplate.m), which is also found in the UnitTestDemos folder. In the following, we go through this script section by section to explain how things work.
 
-We begin by specifying the project name,  here the 'isetbioValidation' project. If a second argument is passed and set to 'reset', all preferences are reset to their default values. If no second argument is passed, the existing preferences for the specified project will be used.
+We begin by specifying the project name,  here the 'theProject' project. If a second argument is passed and set to 'reset', all preferences are reset to their default values. If no second argument is passed, the existing preferences for the specified project will be used.
 ~~~
 1: function ExecutiveValidationScriptTemplate
 2: 
-3:     % Use preferences for the 'isetbioValidation' project
-4:     UnitTest.usePreferencesForProject('isetbioValidation', 'reset');
+3:     % Use preferences for the 'theProject' project
+4:     UnitTest.usePreferencesForProject('theProject', 'reset');
 5: 
 ~~~
 
