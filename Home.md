@@ -41,8 +41,8 @@ We begin by specifying the project name,  here the 'theProject' project. If a se
 ~~~
 function ExecutiveValidationScriptTemplate
 
-  % Use preferences for the 'theProject' project
-  UnitTest.usePreferencesForProject('theProject', 'reset');
+% Use preferences for the 'theProject' project
+UnitTest.usePreferencesForProject('theProject', 'reset');
 ~~~
 
 To see the current UnitTest preferences you can type the following in Matlab's command window: 
