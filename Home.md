@@ -25,7 +25,7 @@ The first step in adapting the @UnitTest toolbox for a particular project is to 
             'generateGroundTruthDataIfNotFound',   false ...                                                                                % Flag indicating whether to generate ground truth if one is not found
         );
 ~~~
-where ''/path/ToTopLevelDirectory/scripts/ contains directories with validation scripts.
+where `/path/ToTopLevelDirectory/scripts/` contains directories with validation scripts.
 
 This script is typically run only once. If one setting is changed the script would need to be rerun so as to update the projects's settings which are stored as a matlab prefs entity. 
 
