@@ -16,15 +16,16 @@ The first step in adapting the @UnitTest toolbox for a particular project is to 
 % Specify project-specific preferences
     p = struct(...
             'projectName',           'theProject', ...                                                                                 % The project's name (also the preferences group name)
-            'validationRootDir',     fullfile(theProjectRootDir, 'validation'), ...                                                    % Directory location where the 'scripts' subdirectory resides.
+            'validationRootDir',     '/path/ToTopLevelDirectory', ...                                                    % Directory location where the 'scripts' subdirectory resides.
             'alternateFastDataDir',  '',  ...                                                                                          % Alternate FAST (hash) data directory location. Specify '' to use the default location, i.e., $validationRootDir/data/fast
             'alternateFullDataDir',  '', ... % fullfile(filesep,'Users', 'Shared', 'Dropbox', 'theProjectFullValidationData'), ...          % Alternate FULL data directory location. Specify '' to use the default location, i.e., $validationRootDir/data/full
             'clonedWikiLocation',    fullfile(filesep,'Users',  'Shared', 'Matlab', 'Toolboxes', 'theProject_Wiki', 'theProject.wiki'), ... % Local path to the directory where the wiki is cloned. Only relevant for publishing tutorials.
             'clonedGhPagesLocation', fullfile(filesep,'Users',  'Shared', 'Matlab', 'Toolboxes', 'theProject_GhPages', 'theProject'), ...   % Local path to the directory where the gh-pages repository is cloned. Only relevant for publishing tutorials.
-            'githubRepoURL',         'http://theProject.github.io/theProject' ...                                                           % Github URL for the project. This is only used for publishing tutorials.
+            'githubRepoURL',         'http://theProject.github.io/theProject', ...                                                           % Github URL for the project. This is only used for publishing tutorials.
             'generateGroundTruthDataIfNotFound',   false ...                                                                                % Flag indicating whether to generate ground truth if one is not found
         );
 ~~~
+where ''/path/ToTopLevelDirectory/scripts/ contains directories with validation scripts.
 
 This script is typically run only once. If one setting is changed the script would need to be rerun so as to update the projects's settings which are stored as a matlab prefs entity. 
 
